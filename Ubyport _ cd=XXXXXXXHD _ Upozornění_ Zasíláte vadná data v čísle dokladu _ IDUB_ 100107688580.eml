@@ -1,0 +1,466 @@
+Received: from VI0PR05MB263264.eurprd05.prod.outlook.com (::1) by
+ DU4PR05MB12433.eurprd05.prod.outlook.com with HTTPS; Wed, 9 Dec 2026 10:50:46
+ +0000
+ARC-Seal: i=3; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=fail;
+ b=JfP8g7kCdSSM2EXhbe0Fe565wUw7C2eGFkCvdj8QqHru1NUXICZs9ZrKXeUI+ncwzfYQ9NBosTartNM1JXDTcJfwAGOjGEMzVPVFdKCWcGlDOj0k8J1H0dREViRJB3hn67FdIA752ANVJXn0gff5wKmhV0r8S2qbXE0M4Wk/cjF1TxGzkPpJNYZOjBBE8OIzOCxgXivUdLcp6xh9fQ5KTftfHZj8OwltgC0EPEdVpYsBxfxfDvLPQThY9WJxZ+VhLGkqWRTmYbk5j2yeJG9QeTRen/sJOkJL8SkT7hJRPju1LG9Q/K2pISb2zjtT6bny6XUMKMgjEWUuysysWAJs/A==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KPhPRdSZBYm53ZyyqIBS0UsO4Sy+ZNjYbcJdmxqlSi4=;
+ b=K6D2jY8wGw9ESA9EnxzPpQbGp79vjYPHoNKfULv71+asfXpqhDCot698EY2d4Lns3KVMABI52ClhibxCDHcpU2i88o7uktkZUwHHwawL04zH22Mp0+KlQbe8a3LiLM5K/v1Kd2B0W2Pn0hwI3KWsw02Du8lc4zn0/dk6c9B/EYYOBY8Ne3Td2kudskEkwWrdRtFZAYKUrXg9DveePLB5GJRbSY9biawb64TY3Zt/tgbKgXOia+v9pp7MYivf46XnIqfEV6+MkQn7oaUimLrps9p7Z7uMTHcqf/6klsfa4+QpCeaAc9wjOZFzHCoPERZlBdOFLijPeAFM+AwaXvB5NA==
+ARC-Authentication-Results: i=3; mx.microsoft.com 1; spf=pass (sender ip is
+ 52.101.69.85) smtp.rcpttodomain=fairmont.com smtp.mailfrom=pcr.cz;
+ dmarc=bestguesspass action=none header.from=pcr.cz; dkim=fail (body hash did
+ not verify) header.d=pcr.cz; arc=fail (35)
+Received: from DU7P250CA0026.EURP250.PROD.OUTLOOK.COM (2603:10a6:10:54f::9) by
+ VI0PR05MB263264.eurprd05.prod.outlook.com (2603:10a6:800:366::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 10:50:43 +0000
+Received: from MA3PEPF0000040A.eurprd04.prod.outlook.com
+ (2603:10a6:10:54f:cafe::60) by DU7P250CA0026.outlook.office365.com
+ (2603:10a6:10:54f::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 10:50:42 +0000
+Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP is
+ 52.101.69.85) smtp.mailfrom=pcr.cz; dkim=fail (body hash did not verify)
+ header.d=pcr.cz;dmarc=bestguesspass action=none
+ header.from=pcr.cz;compauth=pass reason=109
+Received-SPF: Pass (protection.outlook.com: domain of pcr.cz designates
+ 52.101.69.85 as permitted sender) receiver=protection.outlook.com;
+ client-ip=52.101.69.85; helo=AM0PR83CU005.outbound.protection.outlook.com;
+ pr=C
+Received: from inpost.tmes.trendmicro.eu (18.185.115.160) by
+ MA3PEPF0000040A.mail.protection.outlook.com (10.167.241.155) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.3
+ via Frontend Transport; Wed, 9 Dec 2026 10:50:42 +0000
+Received: from 52.101.69.85_.trendmicro.com (unknown [172.21.163.113])
+	by inpost.tmes.trendmicro.eu (Postfix) with SMTP id 8A572C000428
+	for <GoldenPrague.DutyManager@Fairmont.com>; Wed, 09 Dec 2026 10:50:41 +0000 (UTC)
+ARC-Authentication-Results: i=2; tmes.trendmicro.com; spf=pass (sender IP address: 52.101.69.85) smtp.mailfrom=pcr.cz; dkim=pass (signatures verified) header.d=pcr.cz; dmarc=pass action=no records header.from=pcr.cz; arc=pass
+ARC-Message-Signature: i=2; a=rsa-sha256; d=tmes.trendmicro.com;
+	s=tm-arc-20210909; t=1796813441; c=relaxed/relaxed;
+	bh=KPhPRdSZBYm53ZyyqIBS0UsO4Sy+ZNjYbcJdmxqlSi4=; h=From; b=nP+8vUcg7Im8LUbdcv9SS0stgTuMEfR5x4lGhM3OvsfvIWsQSwLrXcrbadtYoeVt7HWbadZzC3pMS9C393h0X039vOejls3oyu4M4wepOtloPVMBMUCp/zhQ1IDhbSXELxMZjQ4H2zxnYX3n+AFsK+JdJOAiAZONOfsp8bX9xLlk1mFh3chR0w6p6xPuEKtaR7YqZRPLHqgNn8zvaFOIf2vdIKjdSyX19UjuSVu0mbZVkrmnjDaQ9lpgrPE+ml/9mL8x8nxL0gkLCDwMFM8J8fYK3sZ8PFIf2H1iOcc4g9uvXB2eEGLv9rnNBM+I/LmelUXu7LlvtHomQuI6qQTFdg==
+ARC-Seal: i=2; a=rsa-sha256; d=tmes.trendmicro.com; s=tm-arc-20210909;
+	t=1796813441; cv=pass; b=GxqJcXpqzPqqi7/fXjjicQicD20Q1fsFS2psSt8WAEEN7GbcBgYChYYq6CSdkbrdos5LE6rU0M/cB/hPuHRQNUUBEzZKpnOoIj8NAB4Zssn44e7wKhFj75t/Zc3CFx4skpujVa+vqJs1hhFN7uUx5T86IK1wy+z9ZKeRYBGhx2f5xYkPxQvtgtg1nSTZFsB9of6ylMDVTKQAbduyxg5AlPICYL4tSJ9tKhghnBzRrz6z+nKEbposKYvRFzauZs3ZXG+TVwPBTPTMI55wuOwSgxkfGSIyixiDzJyoqyMNvR5jfCJcwYIBfee5wckYRV5AP06l9Qthm3AZ5kglNJhYpQ==
+X-TM-MAIL-RECEIVED-TIME: 1796812880.686000
+X-TM-MAIL-UUID: 563dfd3f-ee9e-46a0-821d-d67e48bfcc5b
+Received: from AM0PR83CU005.outbound.protection.outlook.com (unknown [52.101.69.85])
+	by inpre01.tmes.trendmicro.eu (Trend Micro Email Security) with ESMTPS id A7D70C000428
+	for <GoldenPrague.DutyManager@Fairmont.com>; Wed, 09 Dec 2026 10:41:20 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zJsdaGTOONx/T1JWGBcD3WFMg3UazkNeFKbBKhn8Jv5/UqtpmHTVQS/vrfxLSkPbyKOlmzNnw5N6jIN4+cj53q640+MHyxOxOnUVJdO6fA9agXliBD/yUpZyFlNmULhcSjNwigXwZUrxZzSEl0zfGhnmyABh5EuNCKhYiSlRtPoVfVi80UqgEXbpD0r1PVynmn4kTljyRer/IJNU0xQ4v/bVJfghnN18/i/On2PbOBnjfxf8gsajt2Ces4yQBG6mPlbWLfYLughiRgUhKHLpK+Uu8XG4uwoZK9TATMYo6FBABZba/jRj2astEy7DI3nQXrtJo/cgR72rInzx4Qht4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Qdbcm3Q4yrgsZOVMrGkAnTkQubCDXIO5L+rYfnbAj+s=;
+ b=lyxqivRIE7jX2CzG9ViGj6pXWV79P+UoPi+EqozLRHFLJDXvUw5MrybMYkdaY4sTE8RYJivwZb3x6bV7EkucF7dT0bqVqRoo7mh9cpiE3hd0zN3SwowZcn1YpmG/t1V4FajJeqNJ2uPNfTm2GZcLmdsSMUqYWWhskgf5jErScBC73RNM3Al9JWt2wTh1kBERB/hLuk68uwVPcUPoquunsJ5hGZD1hfF/34Lj9zRmTKJCHOLYqNlj4klDderzXfXPoFxf5kFfXOipeuUQlCv3nu1uP5F8tKG6f6SIXtHH7gfoOQm90ZfuUeQvl6ArUxEaiv3so9tdUe+L7RQxp3K8+w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=pcr.cz; dmarc=pass action=none header.from=pcr.cz; dkim=pass
+ header.d=pcr.cz; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pcr.cz; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Qdbcm3Q4yrgsZOVMrGkAnTkQubCDXIO5L+rYfnbAj+s=;
+ b=GCLY15WIEwaU82/o3NHtK39vXqgCZAshKvXHQDBcWe8GtsJz1NPVWxEyWqzO0tSpECPjza/7/wa6MjtWlNVlqu5Pp3zZ81ko9xarvZPWa7kHjM49xCam+L/JbuAFQ9eNAziewof3g9TBaZOWk04WneNCYLmYzAKO6HuBcxoUyME=
+Received: from DU0P192MB1925.EURP192.PROD.OUTLOOK.COM (2603:10a6:10:402::7) by
+ MA9P192MB508366.EURP192.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 9 Dec 2026
+ 10:41:18 +0000
+Received: from DU0P192MB1925.EURP192.PROD.OUTLOOK.COM
+ ([fe80::96a5:7f8c:11e8:76c4]) by DU0P192MB1925.EURP192.PROD.OUTLOOK.COM
+ ([fe80::96a5:7f8c:11e8:76c4%5]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 10:41:18 +0000
+From: =?iso-8859-2?Q?=A9IND=DDLEK_Ji=F8=ED?= <jiri.sindylek@pcr.cz>
+To: "GoldenPrague.DutyManager@Fairmont.com"
+	<GoldenPrague.DutyManager@Fairmont.com>
+Subject: =?iso-8859-2?Q?Ubyport_|_cd=3DXXXXXXXHD_|_Upozorn=ECn=ED:_Zas=EDl=E1te_va?=
+ =?iso-8859-2?Q?dn=E1_data_v_=E8=EDsle_dokladu_|_IDUB:_100107688580?=
+Thread-Topic: =?iso-8859-2?Q?Ubyport_|_cd=3DXXXXXXXHD_|_Upozorn=ECn=ED:_Zas=EDl=E1te_va?=
+ =?iso-8859-2?Q?dn=E1_data_v_=E8=EDsle_dokladu_|_IDUB:_100107688580?=
+Thread-Index: Ad2HydJGsxPAkV+3SKaGAQfAnFGe8Q==
+Date: Wed, 9 Dec 2026 10:41:18 +0000
+Message-ID: <DU0P192MB19252846D840F5375F56634591552@DU0P192MB1925.EURP192.PROD.OUTLOOK.COM>
+Accept-Language: cs-CZ, en-US
+Content-Language: cs-CZ
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=pcr.cz;
+x-ms-traffictypediagnostic: DU0P192MB1925:EE_|MA9P192MB508366:EE_|MA3PEPF0000040A:EE_|VI0PR05MB263264:EE_|DU4PR05MB12433:EE_
+client-request-id: 3367e19e-88b0-4241-b2f2-f1bcc12435d9
+request-id: 9194a89e-6883-4c91-7920-08df55e0f543
+X-MS-Office365-Filtering-Correlation-Id: ec394656-4657-4413-5f13-08df55e24568
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|19092799006|261022105027099003|261021133027099003|38070700021|10067099003|260925021911599003|260925021311599003|261021123027099003|261028144727099003|56012099006|260925022911599003|261102123227099003|261021135927099003|261009223027099003|261026130827099003|261021130227099003|261026140227099003|261026135527099003|261022113327099003|261026121527099003|261022075727099003|261021121427099003|261022115727099003|18002099003|11063799006|6133799003|13003099007|8096899003;
+X-Microsoft-Antispam-Message-Info-Original: 1YsLMXWwN8ULMrcQRKSBZ9cAG3J+LUoTvWyob9FgMs2xqwZyDrnbwl7281u0hv3xlqzX+niHYJEWG7G/Szijajherz5OB8Dt8BonWkDW+NCGSBr2oCS33TOYRFpU1TdU/iQ0UocLafEf3/cHOmuaN4pucPGGSR7aDNvmPP2DoX/GEX0VSWgZBzCHZfBL4OqMk61DDGc/gkX9F2GKkXvsV/BWQYdE2yfzWqTKXwwEOTPAxiENGNJmQA8rpVY7eqDUfnPaFEY7MxM5rwxNhaGYl/kOzDYdHNctHVgpmEg39H5JKQH5qU1SDS3sq4iBpBiJaOawu0vxGLQFvo5wy2itXO8nphXFF0MTXSnyslZ0rEw3hPOXgQkUTJ16wnzGdLOqfBPwOOa5yYgRKObuj9K0gXL1gk+jImZDzYRYCKSlHzFcqi5+L60KXTc4i6zcQNDPHJAyi0RF/JX/g7zXPTIrjdPYzSxdsDhz1SVxDTbm1NoKPc9fXm/yNsZgWrVtmcJ/f94Pk570e3ZA8urd398hUM6d13YybnEgYaaN3HUryL1j6IyVwO7lmpd3xcjCdgCiLLmZ100IIo5fyp5xV+yveHGuAnoSdDeTWrhEeqor5SYnpOdyQn6fgq6EEwSMQe2cB04rUpf85pwPfznxLHD17agz15Jk0tAA62EIYhznoMQ=
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:cs;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(19092799006)(261022105027099003)(261021133027099003)(38070700021)(10067099003)(260925021911599003)(260925021311599003)(261021123027099003)(261028144727099003)(56012099006)(260925022911599003)(261102123227099003)(261021135927099003)(261009223027099003)(261026130827099003)(261021130227099003)(261026140227099003)(261026135527099003)(261022113327099003)(261026121527099003)(261022075727099003)(261021121427099003)(261022115727099003)(18002099003)(11063799006)(6133799003)(13003099007)(8096899003);DIR:OUT;SFP:1102;
+Content-Type: multipart/alternative;
+	boundary="_000_DU0P192MB19252846D840F5375F56634591552DU0P192MB1925EURP_"
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA9P192MB508366
+X-TM-Received-SPF: Pass (domain of jiri.sindylek@pcr.cz designates 
+	52.101.69.85 as permitted sender) client-ip=52.101.69.85; 
+	envelope-from=jiri.sindylek@pcr.cz; 
+	helo=am0pr83cu005.outbound.protection.outlook.com
+X-TM-Authentication-Results: spf=pass (sender IP address: 52.101.69.85) 
+	smtp.mailfrom=pcr.cz; dkim=pass (signatures verified) header.d=pcr.cz; 
+	dmarc=pass action=no records header.from=pcr.cz; arc=pass
+X-TM-AS-ERS: 52.101.69.85-127.5.21.1
+X-TM-AS-SMTP: 1.0 
+	QU0wUFI4M0NVMDA1Lm91dGJvdW5kLnByb3RlY3Rpb24ub3V0bG9vay5jb20= 
+	amlyaS5zaW5keWxla0BwY3IuY3o=
+X-TM-AS-URLRatingInfo: 71-90-=?us-ascii?B?aHR0cHM6Ly91Ynlwb3J0LnBjci5jei91Ynlwb3J0Lw==
+X-TM-AS-URL-Rewrite: 3/2
+X-TMASE-Version: StarCloud-1.3-9.2.1014-30370.007
+X-TMASE-Result: 10--4.780200-10.000000
+X-TMASE-MatchedRID: BliwxNRgzRCOF+oC+Ye9fjYFx8WqokPfa86ld739ROK/uBnn0/CltR4w
+	vH1ziYMGzx6Zs4BxBkgOp50jFXWiZPF3yMF2QJEareiTreWas1VSstAOg7UJVz2oawC9M/dRZzy
+	+l68jRWpgmXNfLQV6tF/y5psLC+oKZrZi9bYWwN8XQVATgFtqXS0rAbu/h0p47dqGWuybY1PaBh
+	akStlIVEmFn87Vu3fo2+gXN7wcrQE51iZgOtQGP1X5hIw9qLl64Z2TxQQ43PQ4bHpbh2+3eM+su
+	FohK45X2Js0L1LA/rl1vu4mREeXZar+wBy7rnAf/njPtkm5e35rAlSpuYY8Hdo+48giqZwnEgg3
+	cwDHl/1nH+Pt6OGnW5Wh7C76K4m71HJ9+6/MXiYqIw/OY3zSGeuna1Kj2ci2PSgD9IhyKXUlTSc
+	be2l74HkymWss+DP3NFt4gGDxTFCV4YBePKqEBNqKj7zwsfIkChGEplEunQ+Lp1Q2scp91Q==
+X-TMASE-SNAP-Result: 1.821001.0001-0-1-22:0,28:1,33:0,34:0-0
+X-TMASE-XGENCLOUD: 109fb84b-9775-45cd-bc5e-a1689f64ac23-0-0-200-0
+X-TM-Addin-Auth: V3IfgxH0HYvzA1dTV4JqjH/cgFif9fPeqnUuhlGO751eFY1uMY8MejTcJG3
+	X9hP2kK5PbZwgWYWe9X5n6rgbjkxl50cbVM5o9MXbVQnRbjoClOB4zDi4uiG4K7xQ7sVAZ/q8Zj
+	2jxfOd505DB8UkMhkSmklY0F1WPoO22sL6AgxWh6IfwNG6PntTSQkWx3i97Ra69h8MbEb5fKwIu
+	/MMnaknvaNVUOtQrA45ySgr7KyLsa4w+Zj1Cmq90zJhOwdo2mBTHd0B9nXOfYyq5ZabM2Yz+aKw
+	ql90ohg6TWoqCFUgKmCSrKsVAeM7wj27+r6V5/1ckz54+iFknNA7ARD1IA==.Nv8Oqsybgjib3j
+	kVVay8pSJzCiqOEGkW7G/ncuPaX35+9IvxkMBeUFgL64gUh/8g2x2GFJR+b5QCeGkLwdvNs1dsC
+	Kdjs2JwPW8Q8Rmo6BHrtJ3HyE9vmP3OKzlAeXkAJ1cR40SSlbUeFEuNBfFHYZinjy4h/PgERaVw
+	ey4z1noHoHkd139P3QWofI01JnDCFiv/wc/0AuOJ+xl0DPVRATS9LngigB3p7vYvEW+Z4IF4f0k
+	spz/1P7cJ4NLaU3bAoHArQXzW4OaQm3eYrL3LhI+5xQfWPZ5MVMWB+UlJ6Q/uGFU3bxAPc1v4S/
+	hfoPLQNrgmVY8pCRPvND37OV8G2A==
+X-TM-Addin-ProductCode: EMS
+X-TM-RISKAI-PTN-VERSION: 1.24.0+20261207.be94e75
+X-TM-RISKAI-MATCHEDFID: WyJGSUwwMzMiLCAiRklMMDM3IiwgIkZJTDA3OSIsICJGSUwwODAi
+	LCAiRklMMDgxTiIsICJGSUwwODciLCAiRklMMTAxIiwgIkZJTDEzNyIsICJGSUwxOTciLCAiRkl
+	MMjAwIiwgIkZJTDIwMyIsICJGSUwyOTMiXQ==
+X-TM-CUSTOM-RULE-MATCHEDSID: WyJiZmExNzExMi1lMDNmLTQ0ZDgtYTNmMi01NTg0ODUzMjFhOTgiXQ==
+X-TM-Deliver-Signature: FCA41F6D30DC52EE1B7F3C3ABDFA07E9
+Return-Path: jiri.sindylek@pcr.cz
+X-MS-Exchange-Organization-ExpirationStartTime: 09 Dec 2026 10:50:42.5337
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: ec394656-4657-4413-5f13-08df55e24568
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 3ee81190-954b-4064-8e7d-f12fd761fd39:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-Exchange-SkipListedInternetSender: ip=[52.101.69.85];domain=AM0PR83CU005.outbound.protection.outlook.com
+X-MS-Exchange-ExternalOriginalInternetSender: ip=[52.101.69.85];domain=AM0PR83CU005.outbound.protection.outlook.com
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: MA3PEPF0000040A.eurprd04.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Exchange-Organization-AuthSource: MA3PEPF0000040A.eurprd04.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 9194a89e-6883-4c91-7920-08df55e0f543
+X-MS-Exchange-AtpMessageProperties: SA|SL
+X-MS-Exchange-Organization-SCL: 1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|260918215300599003|260918224100599003|12012899012|6113799003|6073799003|35042699022|19002099009|6133799003|261009223027099003|18003699003|13003099007|16102099003|8096899003|55112099003|261022113327099003|261022075727099003|5063699009|56012099006|260925021911599003|10067099003|260925021311599003|260925022911599003|261102123227099003|261021133027099003|261021135927099003|261026121527099003|261026130827099003|261021130227099003|261022105027099003|261022115727099003|261026140227099003|261028144727099003|261021121427099003|261021123027099003|261026135527099003;
+X-Forefront-Antispam-Report: CIP:18.185.115.160;CTRY:NL;LANG:cs;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM0PR83CU005.outbound.protection.outlook.com;PTR:mail-westeuropeazon11020085.outbound.protection.outlook.com;CAT:NONE;SFS:(13230040)(82310400026)(260918215300599003)(260918224100599003)(12012899012)(6113799003)(6073799003)(35042699022)(19002099009)(6133799003)(261009223027099003)(18003699003)(13003099007)(16102099003)(8096899003)(55112099003)(261022113327099003)(261022075727099003)(5063699009)(56012099006)(260925021911599003)(10067099003)(260925021311599003)(260925022911599003)(261102123227099003)(261021133027099003)(261021135927099003)(261026121527099003)(261026130827099003)(261021130227099003)(261022105027099003)(261022115727099003)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261026135527099003);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 10:50:42.4194
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ec394656-4657-4413-5f13-08df55e24568
+X-MS-Exchange-CrossTenant-Id: 3ee81190-954b-4064-8e7d-f12fd761fd39
+X-MS-Exchange-CrossTenant-AuthSource: MA3PEPF0000040A.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR05MB263264
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:04.5089942
+X-MS-Exchange-Processed-By-BccFoldering: 15.21.0688.013
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944506478)(944626604)(920097)(930201)(20251009284)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?iso-8859-2?Q?1jedg81ngYL8b+1ZJcLJFlvow5na2Ive/GWXxiMVLgCSPIgxZuypCmcoTY?=
+ =?iso-8859-2?Q?9NqYkKWhPuK5+Pri2lfxdbptzIFKcYEakggxeiY/KpD7icchOODQ91m+Jh?=
+ =?iso-8859-2?Q?MiE/p869kRTWkw0Hl30R9PVMd+ECO26XmRN2flYKXnRmbVxF8JHt8aYi8x?=
+ =?iso-8859-2?Q?Ye7Yr+b/PxkWLFuG9lEQMHZoecBMtv9BULDcJV9sqpyNmQ/2v98T0tDI3b?=
+ =?iso-8859-2?Q?uN3lNxT93DVe9ZodLMd/deyjmdkUkCUA6yAGhi5jnFa65HqXHZByqA2wDE?=
+ =?iso-8859-2?Q?Pc24Uu7O94o4yfr2wStov4Rfmbv6EIAhA38qzK6OuO1E6qUv1njZQPZbL9?=
+ =?iso-8859-2?Q?RmJRz2q15MuJttoR25PYgJzI5/2gg11kzUfd6HCfo024CC7XPe8d86e4it?=
+ =?iso-8859-2?Q?6+4sCy0I2SnfqO8YMNTqGlr60LEyKdkcdR7XkesD4UYTlPvxbYRUMPecT+?=
+ =?iso-8859-2?Q?HZm81VivUjae3f0tZHPGjVJ7HQES6HVavoVbrxUaptERePSiVTC4GhktdD?=
+ =?iso-8859-2?Q?+XFzIG9nmGyc6tW4QRB8k+wOj6pHaU3PPzsuynlxc+CM5TEKG7VXoMEH7x?=
+ =?iso-8859-2?Q?sKrjnVwKRFTnl7nu9GmL0eyO/8FEwBADDFhrww5dkGEjrlMZ2eL1SANd8O?=
+ =?iso-8859-2?Q?m4T7iray36JvGGR4/TspZdwon2+seMvjxhl/OeGACxjQ2lzmq5s1pssn0z?=
+ =?iso-8859-2?Q?p7EAKUMi/PKDVJlPG5+jpbZ43DfzdSCrzuJeuHKKk8lJl2BmmX1EaB2dSD?=
+ =?iso-8859-2?Q?Jjl4SFBZHQJCWT9Vl+bfwklsi36R/CPFFLlrSl3LqpKyTgKog3r/p/6jHl?=
+ =?iso-8859-2?Q?Vr81fAuVKx7DDljoBaf0DA8zxsPgqY7ocXjALouXafvEE+cUNf9TSv/ND/?=
+ =?iso-8859-2?Q?cXzKiuiMk3UhgnmhHA6FOZ+qsMMdSPEfqFzdRez20sarD0hbTuJ84yxHRA?=
+ =?iso-8859-2?Q?zhQyc7bOR4G+nPl0Ind1m+NLFogHBe+20tG4Bupvq9c0EGDn/tQPfsqpmv?=
+ =?iso-8859-2?Q?VNtHRK88umJwyLni6i1rRzryqB3T3EkqA5xwQp/Nf2MDvQixhkdFBsWxfQ?=
+ =?iso-8859-2?Q?ZyxILLs3fhTVnNKGUnAMsclxo7wKk+i0fWTQzLUUi+928D2R8OroQsMvpo?=
+ =?iso-8859-2?Q?VLDYg1Oe0ADhGWh90RJqUQG9iSvB8lBwSr7DwSQ262W6SQITMVRgSrUeyU?=
+ =?iso-8859-2?Q?tTaPBZ5EBOAimgbgBlY7vg8j2d351/Xj6K8APnBVeDWfWeJmHMtBNDRk+V?=
+ =?iso-8859-2?Q?uaI+Lp11tybQbCns94ZIQHhn4+fSnLLpjcFeRIS5eW84V9NxOTA1H7r9D/?=
+ =?iso-8859-2?Q?CrUxBZ/V01dI3QX2E6Ua2Ukn4v7ISVkUnqfsDBzpXrQ8gkHlgDi8mx6HKG?=
+ =?iso-8859-2?Q?BOuLOkpwhbkSY8w31CtiUaN7yCouJDVjCM6pnp9zRsMPBs8eq9l4Bo6tar?=
+ =?iso-8859-2?Q?xySDCAWCqvLshXIVG8ld0Bb2+Q+DOjQQzPGCEtFeFPdQRCKkemackJLAuo?=
+ =?iso-8859-2?Q?0ttw2dl0iWAMYxX+OJ5oNXgW1nO1ykLdZ6AzkBpYEX6Vr5ucTdQbUnY1GX?=
+ =?iso-8859-2?Q?ih8k6su8PMa2P/7U1WHcNbVp3Q9fuCfglnzVy38+s3VXTT4R3s9bjJwxiq?=
+ =?iso-8859-2?Q?R8/WJlR4yQHbWZri9VNscMCb2NlO0JDmWWWAwL2ssoDfOb3lIyTsR75Qkz?=
+ =?iso-8859-2?Q?sQmsw4t4n0yCSysDo1vtxpWFkkQP3hzfYk6lUb9uAQ7oYHPr54pUYTDj2k?=
+ =?iso-8859-2?Q?ErKTXPCM4lNzNhs4QlWpvfmIX9qQchcGKg3lBbrK5RpS+1pdA5m175W58m?=
+ =?iso-8859-2?Q?67RBvPx7zZ+wf4XTkVVXB95FOVPYicWx2rcgMpsunKMtr8wcRIODH0AJzh?=
+ =?iso-8859-2?Q?jPPCZp0KBuls/OZWu2NBGFE3NKdcyM7NXZd8iY3Z/QRSwF0vRw7wS20gEi?=
+ =?iso-8859-2?Q?Jz68JO6nWUVOfE/gD3axAJ07DsMQmI88BUTjFp47G+A5P+lvARd0F840Jr?=
+ =?iso-8859-2?Q?BNhKulFuTYFC57SwfBW3PAlvhgVitM5gnxb+r05je8Z6d4O+7/mR3eigHR?=
+ =?iso-8859-2?Q?vhU7pjD2YhDQ72U6Z5c9MX5xcWDSRXxPidjMybhWL8k4U0xsu7YIrVvr2u?=
+ =?iso-8859-2?Q?CmclC7hhCljtk3ratEKGt1rzoEJCRYv3Ko+jWuqUge7CDe3Mp3WARycyXd?=
+ =?iso-8859-2?Q?smO8LPeRJUMK8MkLCx2U/Ph/1aCqoPzef6y1epOOXVoyucRfpUMzX2O4Qg?=
+ =?iso-8859-2?Q?QVBmcqzkReWZIMEu0yUtBFBF953StoPlYgEoNUrkq37hGkZYGuFIxcG0wt?=
+ =?iso-8859-2?Q?hg8g7e0hGyAYqIm9uvDMp3edLFeRroCsmfSlH1PO76fWCFxwYaXo5jeayJ?=
+ =?iso-8859-2?Q?kGiviMtzwIv/wjyZSsZ/VjnYUaiU6SZFH6oyOyS2zxR2tuZySpCBC1isYC?=
+ =?iso-8859-2?Q?U/h9xSvAfBk4dn0DBkeZGi2v8bE+VzdXgvmEk8FFJWHnHuUQrhjDl58GBV?=
+ =?iso-8859-2?Q?8sOa9KUUdwPGpEC7Cvv7TpXxhs7sSZgEgrf1eirJ1tqMbyFnrWireWDz64?=
+ =?iso-8859-2?Q?vJBUhdxplSeSFSptJBOuWGHk5tGbnUfgRIVLMWs=3D?=
+MIME-Version: 1.0
+
+--_000_DU0P192MB19252846D840F5375F56634591552DU0P192MB1925EURP_
+Content-Type: text/plain; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
+
+Dobr=FD den
+
+V=E1=B9 z=E1znam cizince ze dne 2026-10-06 02:11:48 obsahuje v
+
+=E8=EDsle dokladu cizince: XXXXXXXHD
+
+r=F9zn=E1 slovn=ED spojen=ED, pozn=E1mky, zkratky, P=F8=EDjmen=ED, Jm=E9n=
+o, St=E1tn=ED p=F8=EDslu=B9nost/ob=E8anstv=ED, Adresu, sekvence znak=F9 j=
+ako (1234567890, 00000.. , 11111.. , 99999.., ABCD.., XXXX.., --- , apod.=
+ ), nebo nespr=E1vn=FD znak s diakritikou, apod.
+
+Do =E8=EDsla dokladu tak=E9 nepat=F8=ED slova jako: ID, PASSPORT, OP, =D8=
+P, XXXXX, apod.
+
+Pozn=E1mka: =C8=EDslo dokladu je povinn=E1 polo=BEka. Jedin=E9 povolen=E9=
+ slovo je NONE a vysv=ECtlivky zapisujte do Pozn=E1mky.
+Pozn=E1mka: V p=F8=EDpad=EC, =BEe pou=BE=EDv=E1te hotelov=FD program OPER=
+A (p=F8=EDpadn=EC jin=E9), je nutn=E9 odes=EDlat data nezakryt=EC, v p=F8=
+=EDpad=EC zakryt=FDch dat XXXXX nen=ED oznamovac=ED povinnost spln=ECna, =
+pro vysv=ECtlen=ED kontaktujte dodavatele programu OPERA, pokud jej pou=
+=BE=EDv=E1te.
+
+cel=FD z=E1znam cizince:
+
+index=3D124773131 | pobytod=3D05.10.2026 | pobytdo=3D09.10.2026 | prijmen=
+i=3DFRIEDERICH | jmeno=3DDIANE | datnar=3D10.04.1961 | stp=3DLUX | cisloc=
+d=3DXXXXXXXHD | cisloviza=3D | cdate=3D2026-10-06 02:11:48 | IDUB=3D10010=
+7688580 | pozn=3D | okres=3DHLAVN=CD M=CCSTO PRAHA
+
+Vadn=E1 data si opravte a za=B9lete je znovu a spr=E1vn=EC pomoc=ED Ubypo=
+rtu 2.0
+
+Do budoucna zas=EDlejte data v=BEdy spr=E1vn=EC.
+
+Pokud jste ji=BE z=E1znam opravili a k n=E1m odeslali, a m=E1te to potvrz=
+en=E9 Doru=E8enkou, ji=BE nemus=EDte na tuto zpr=E1vu nijak reagovat.
+
+D=ECkuji za pochopen=ED.
+
+kpt. Ing. Ji=F8=ED =A9ind=FDlek
+jiri.sindylek@pcr.cz
+974 841 416
+
+?,05.10.2026,09.10.2026,19610410,100107688580
+
+---
+Postup vypl=F2ov=E1n=ED p=F8ihla=B9ovac=EDho tiskopisu je zde:
+
+https://policie.gov.cz/clanek/vyplnovani-prihlasovaciho-tiskopisu.aspx
+
+---
+Pokud jako ubytovatel=E9 pou=BE=EDv=E1te k odesl=E1n=ED webov=E9 slu=BEby=
+ (WS) =E8ili API nebo tzv. "robotick=E9 zas=EDl=E1n=ED" dat
+
+a v=E1=B9 hotelov=FD software (SW) neumo=BEnuje opravy z=E1znam=F9 cizinc=
+e, ani opakovan=E9 odesl=E1n=ED opraven=FDch dat, tak je
+
+v sou=E8asn=E9 dob=EC je v Ubyportu 2.0 funk=E8n=ED modul Formul=E1=F8 (U=
+byF) a funk=E8n=ED modul upload UNL souboru (UbyUp) zde:
+
+https://ddec1-0-en-ctp.trendmicro.com:443/wis/clicktime/v1/query?url=3Dht=
+tps%3a%2f%2fubyport.pcr.cz%2fubyport%2f&umid=3D563dfd3f-ee9e-46a0-821d-d6=
+7e48bfcc5b&rct=3D1796812880&auth=3Db65ac105db22f6b17463ac34d7d78c417d9685=
+d3-663fe4b7bff26f4ab4a5c001e747424f5b7ff4d3
+
+Tyto moduly byste m=ECli pou=BE=EDt k odesl=E1n=ED va=B9ich dat.
+
+Ubytovatel=E9 se =E8asto ptaj=ED jak maj=ED doklad opravit, kdy=BE cizine=
+c odjel:
+
+a) kontaktujte cizince pomoc=ED e-mailu nebo telefonicky
+
+b) kontaktujte firmu, kter=E1 v=E1m pos=EDl=E1 rezervace cizinc=F9 (objed=
+n=E1vky ubytov=E1n=ED)
+
+---
+Informace o ubytovac=EDm za=F8=EDzen=ED:
+
+1|28.03.2025|HP:  :UP|100107688580|VOAJD|Hlavn=ED m=ECsto Praha       |77=
+1 523 196|           |Fairmont Golden Prague|W,GoldenPrague.DutyManager@F=
+airmont.com|{Praha, Star=E9 M=ECsto, n=E1m=ECst=ED Curieov=FDch 43/5 PS=
+=C8: 11000},(Ko: Nikol Fridrichov=E1, nikol.fridrichova@fairmont.com),(IS=
+DS: 8b3qghz),(UP: 28.03.2025)
+
+--_000_DU0P192MB19252846D840F5375F56634591552DU0P192MB1925EURP_
+Content-Type: text/html; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"><html><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
+2">
+<meta name=3D"Generator" content=3D"MS Exchange Server version 16.0.20527.2=
+0194">
+<title></title>
+</head>
+<body>
+<!-- Converted from text/rtf format -->
+<p><font face=3D"Aptos">Dobr=FD den</font> </p>
+<p><font face=3D"Aptos">V=E1</font><font face=3D"Aptos">=B9 z</font><span l=
+ang=3D"en-us"><font face=3D"Aptos">=E1znam cizince ze dne 2026-10-06 02:11:=
+48 obsahuje v</font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">=E8</font><font face=3D"Aptos"=
+>=EDsle dokladu cizince: XXXXXXXHD</font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">r</font><font face=3D"Aptos">=
+=F9zn</font><font face=3D"Aptos">=E1 slovn=ED spojen=ED, pozn=E1mky, zkratk=
+y, P</font><font face=3D"Aptos">=F8</font><font face=3D"Aptos">=EDjmen=ED, =
+Jm=E9no, St=E1tn=ED p</font><font face=3D"Aptos">=F8</font><font face=3D"Ap=
+tos">=EDslu</font><font face=3D"Aptos">=B9nost/ob=E8anstv</font><font face=
+=3D"Aptos">=ED,
+ Adresu, sekvence znak</font><font face=3D"Aptos">=F9 jako (1234567890, 000=
+00.. , 11111.. , 99999.., ABCD.., XXXX.., --- , apod. ), nebo nespr</font><=
+font face=3D"Aptos">=E1vn=FD znak s diakritikou, apod.</font></span></p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">Do</font> <font face=3D"Aptos"=
+>=E8</font><font face=3D"Aptos">=EDsla dokladu tak=E9 nepat</font><font fac=
+e=3D"Aptos">=F8</font><font face=3D"Aptos">=ED slova jako: ID, PASSPORT, OP=
+,</font>
+<font face=3D"Aptos">=D8P, XXXXX, apod.</font></span> </p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">Pozn</font><font face=3D"Aptos=
+">=E1mka:</font>
+<font face=3D"Aptos">=C8</font><font face=3D"Aptos">=EDslo dokladu je povin=
+n=E1 polo</font><font face=3D"Aptos">=BEka. Jedin</font><font face=3D"Aptos=
+">=E9 povolen=E9 slovo je NONE a vysv</font><font face=3D"Aptos">=ECtlivky =
+zapisujte do Pozn</font><font face=3D"Aptos">=E1mky.</font></span>
+<br>
+<span lang=3D"en-us"><font face=3D"Aptos">Pozn=E1mka: V p</font><font face=
+=3D"Aptos">=F8</font><font face=3D"Aptos">=EDpad</font><font face=3D"Aptos"=
+>=EC, =BEe pou=BE</font><font face=3D"Aptos">=EDv=E1te hotelov=FD program O=
+PERA (p</font><font face=3D"Aptos">=F8</font><font face=3D"Aptos">=EDpadn</=
+font><font face=3D"Aptos">=EC
+ jin</font><font face=3D"Aptos">=E9), je nutn=E9 odes=EDlat data nezakryt</=
+font><font face=3D"Aptos">=EC, v p=F8</font><font face=3D"Aptos">=EDpad</fo=
+nt><font face=3D"Aptos">=EC zakryt</font><font face=3D"Aptos">=FDch dat XXX=
+XX nen=ED oznamovac=ED povinnost spln</font><font face=3D"Aptos">=ECna,
+ pro vysv=ECtlen</font><font face=3D"Aptos">=ED kontaktujte dodavatele prog=
+ramu OPERA, pokud jej pou</font><font face=3D"Aptos">=BE</font><font face=
+=3D"Aptos">=EDv=E1te.</font></span></p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">cel=FD z=E1znam cizince:</font=
+></span> </p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">index=3D124773131 | pobytod=3D=
+05.10.2026 | pobytdo=3D09.10.2026 | prijmeni=3DFRIEDERICH | jmeno=3DDIANE |=
+ datnar=3D10.04.1961 | stp=3DLUX | cislocd=3DXXXXXXXHD | cisloviza=3D | cda=
+te=3D2026-10-06 02:11:48 | IDUB=3D100107688580 | pozn=3D | okres=3DHLAVN=CD
+ M</font><font face=3D"Aptos">=CCSTO PRAHA</font></span></p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">Vadn</font><font face=3D"Aptos=
+">=E1 data si opravte a za</font><font face=3D"Aptos">=B9lete je znovu a sp=
+r</font><font face=3D"Aptos">=E1vn</font><font face=3D"Aptos">=EC pomoc</fo=
+nt><font face=3D"Aptos">=ED Ubyportu 2.0</font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">Do budoucna zas=EDlejte data v=
+</font><font face=3D"Aptos">=BEdy spr</font><font face=3D"Aptos">=E1vn</fon=
+t><font face=3D"Aptos">=EC.</font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">Pokud jste ji=BE z</font><font=
+ face=3D"Aptos">=E1znam opravili a k n=E1m odeslali, a m=E1te to potvrzen=
+=E9 Doru</font><font face=3D"Aptos">=E8enkou, ji=BE nemus</font><font face=
+=3D"Aptos">=EDte na tuto zpr=E1vu nijak reagovat.</font></span></p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">D</font><font face=3D"Aptos">=
+=ECkuji za pochopen</font><font face=3D"Aptos">=ED.</font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">kpt. Ing. Ji</font><font face=
+=3D"Aptos">=F8</font><font face=3D"Aptos">=ED</font>
+<font face=3D"Aptos">=A9ind</font><font face=3D"Aptos">=FDlek</font></span>=
+ <br>
+<span lang=3D"en-us"><font face=3D"Aptos">jiri.sindylek@pcr.cz</font></span=
+> <br>
+<span lang=3D"en-us"><font face=3D"Aptos">974 841 416</font></span> </p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">?,05.10.2026,09.10.2026,196104=
+10,100107688580</font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">---</font></span> <br>
+<span lang=3D"en-us"><font face=3D"Aptos">Postup vypl</font><font face=3D"A=
+ptos">=F2ov</font><font face=3D"Aptos">=E1n=ED p</font><font face=3D"Aptos"=
+>=F8ihla=B9ovac</font><font face=3D"Aptos">=EDho tiskopisu je zde:</font></=
+span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos"><a href=3D"https://policie.gov=
+.cz/clanek/vyplnovani-prihlasovaciho-tiskopisu.aspx">https://policie.gov.cz=
+/clanek/vyplnovani-prihlasovaciho-tiskopisu.aspx</a></font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">---</font></span> <br>
+<span lang=3D"en-us"><font face=3D"Aptos">Pokud jako ubytovatel=E9 pou</fon=
+t><font face=3D"Aptos">=BE</font><font face=3D"Aptos">=EDv=E1te k odesl=E1n=
+=ED webov=E9 slu</font><font face=3D"Aptos">=BEby (WS) =E8ili API nebo tzv.=
+ &quot;robotick</font><font face=3D"Aptos">=E9 zas=EDl=E1n=ED&quot; dat</fo=
+nt></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">a v=E1</font><font face=3D"Apt=
+os">=B9 hotelov</font><font face=3D"Aptos">=FD software (SW) neumo</font><f=
+ont face=3D"Aptos">=BEnuje opravy z</font><font face=3D"Aptos">=E1znam</fon=
+t><font face=3D"Aptos">=F9 cizince, ani opakovan</font><font face=3D"Aptos"=
+>=E9
+ odesl=E1n=ED opraven=FDch dat, tak je</font></span> </p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">v sou</font><font face=3D"Apto=
+s">=E8asn</font><font face=3D"Aptos">=E9 dob</font><font face=3D"Aptos">=EC=
+ je v Ubyportu 2.0 funk=E8n</font><font face=3D"Aptos">=ED modul Formul=E1<=
+/font><font face=3D"Aptos">=F8 (UbyF) a funk=E8n</font><font face=3D"Aptos"=
+>=ED
+ modul upload UNL souboru (UbyUp) zde:</font></span> </p>
+<p><span lang=3D"en-us"><font face=3D"Aptos"><a href=3D"https://ddec1-0-en-=
+ctp.trendmicro.com:443/wis/clicktime/v1/query?url=3Dhttps%3a%2f%2fubyport.p=
+cr.cz%2fubyport%2f&amp;umid=3D563dfd3f-ee9e-46a0-821d-d67e48bfcc5b&amp;rct=
+=3D1796812880&amp;auth=3Db65ac105db22f6b17463ac34d7d78c417d9685d3-663fe4b7b=
+ff26f4ab4a5c001e747424f5b7ff4d3">https://ubyport.pcr.cz/ubyport/</a></font>=
+</span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">Tyto moduly byste m</font><fon=
+t face=3D"Aptos">=ECli pou=BE</font><font face=3D"Aptos">=EDt k odesl=E1n=
+=ED va</font><font face=3D"Aptos">=B9ich dat.</font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">Ubytovatel</font><font face=3D=
+"Aptos">=E9 se</font>
+<font face=3D"Aptos">=E8asto ptaj</font><font face=3D"Aptos">=ED jak maj=ED=
+ doklad opravit, kdy</font><font face=3D"Aptos">=BE cizinec odjel:</font></=
+span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">a) kontaktujte cizince pomoc</=
+font><font face=3D"Aptos">=ED e-mailu nebo telefonicky</font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">b) kontaktujte firmu, kter=E1 =
+v=E1m pos=EDl=E1 rezervace cizinc</font><font face=3D"Aptos">=F9 (objedn</f=
+ont><font face=3D"Aptos">=E1vky ubytov=E1n=ED)</font></span>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">---</font></span> <br>
+<span lang=3D"en-us"><font face=3D"Aptos">Informace o ubytovac=EDm za</font=
+><font face=3D"Aptos">=F8</font><font face=3D"Aptos">=EDzen=ED:</font></spa=
+n>
+</p>
+<p><span lang=3D"en-us"><font face=3D"Aptos">1|28.03.2025|HP:&nbsp; :UP|100=
+107688580|VOAJD|Hlavn=ED m</font><font face=3D"Aptos">=ECsto Praha&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp; |771 523 196|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp; |Fairmont Golden Prague|W,GoldenPrague.DutyManag=
+er@Fairmont.com|{Praha, Star</font><font face=3D"Aptos">=E9
+ M</font><font face=3D"Aptos">=ECsto, n</font><font face=3D"Aptos">=E1m</fo=
+nt><font face=3D"Aptos">=ECst</font><font face=3D"Aptos">=ED Curieov=FDch 4=
+3/5 PS</font><font face=3D"Aptos">=C8: 11000},(Ko: Nikol Fridrichov</font><=
+font face=3D"Aptos">=E1, nikol.fridrichova@fairmont.com),(ISDS:
+ 8b3qghz),(UP: 28.03.2025)</font></span></p>
+</body>
+</html>
+
+--_000_DU0P192MB19252846D840F5375F56634591552DU0P192MB1925EURP_--
